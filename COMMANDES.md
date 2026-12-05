@@ -33,3 +33,11 @@
 - `npm run test:integration` : Lancer uniquement les tests d'intégration.
 - `npm test` : Lancer tous les tests (unitaires et d'intégration).
 - `git commit -m "test: add unit and integration tests"` : Enregistrer les tests unitaires et d'intégration.
+- `docker build -t nodejs:1.0 .` : Construire l'image Docker `nodejs:1.0` depuis le `Dockerfile`.
+- `docker images` : Lister les images Docker présentes en local.
+- `docker run -d -p 3000:3000 --name nodejs-app nodejs:1.0` : Lancer un conteneur en arrière-plan sur le port 3000.
+- `curl http://localhost:3000/hello/Docker` : Tester une route de l'application conteneurisée.
+- `docker logs nodejs-app` : Afficher les logs du conteneur `nodejs-app`.
+- `docker stop nodejs-app` : Arrêter le conteneur en cours d'exécution.
+- `docker rm nodejs-app` : Supprimer le conteneur arrêté.
+- `git commit -m "docker: add Dockerfile"` : Enregistrer le `Dockerfile` et le `.dockerignore`.
