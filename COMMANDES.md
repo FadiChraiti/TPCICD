@@ -64,3 +64,5 @@
 - `git commit -m "test: add unsafe route"` : Ajouter volontairement une route vulnérable (`/calc` avec `eval`) pour tester SonarCloud et Snyk Code.
 - `npm install lodash@4.17.15` : Installer volontairement une version vulnérable de `lodash` pour tester Snyk Open Source.
 - `git commit -m "test: add vulnerable dependency"` : Enregistrer l'ajout de la dépendance vulnérable.
+- `npm uninstall lodash` : Supprimer la dépendance vulnérable `lodash`.
+- `git commit -m "fix: remove vulnerable dependency"` : Enregistrer la correction et les livrables finaux.

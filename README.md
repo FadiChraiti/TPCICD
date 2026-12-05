@@ -53,3 +53,21 @@ Le smoke test attend que Render termine le redémarrage puis appelle `/health` p
 - **Récupération de la nouvelle version** : Lorsque le job `deploy` appelle l'URL du Deploy Hook, Render tire la dernière image `docker.io/fadi365/nodejs:latest` depuis Docker Hub et redémarre le service.
 - **Authentification de GitHub Actions** : GitHub Actions utilise l'URL du Deploy Hook stockée dans le secret `RENDER_DEPLOY_HOOK_URL` (l'URL contient une clé secrète générée par Render).
 - **Limite de l'offre gratuite** : En offre Free, Render met le service en veille après 15 minutes sans trafic, ce qui entraîne un léger délai (cold start) à la requête suivante.
+
+## TP 4 - Qualité et sécurité du code (SonarCloud & Snyk)
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=FadiChraiti_TPCICD&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=FadiChraiti_TPCICD)
+
+### 1. Différence entre analyse de qualité et analyse de sécurité
+- **Analyse de qualité** : Vérifie la maintenabilité, les bugs potentiels, le code dupliqué et la couverture des tests. Exemple dans le TP : **SonarCloud** qui contrôle la couverture via `coverage/lcov.info` et bloque si le nouveau code ajouté (comme `/calc`) n'est pas couvert par des tests.
+- **Analyse de sécurité** : Détecte les failles exploitables dans le code et les vulnérabilités connues dans les librairies externes. Exemple dans le TP : **Snyk** qui repère l'injection de code (`eval`) sur `/calc` et les CVE connues de `lodash@4.17.15`.
+
+### 2. Qu'est-ce qu'un Quality Gate et pourquoi l'appliquer au nouveau code ?
+Un **Quality Gate** est un ensemble de seuils minimum à respecter pour valider une analyse (ex : 0 bug bloquant, couverture suffisante). L'appliquer surtout au **nouveau code** (Clean as You Code) permet d'éviter d'ajouter de nouveaux problèmes sans bloquer toute l'équipe sur d'anciens défauts déjà présents dans un gros projet.
+
+### 3. Différence entre Snyk Open Source et Snyk Code
+- **Snyk Open Source** (`snyk test`) analyse `package.json` et `package-lock.json` pour repérer les dépendances tierces qui ont des failles connues (CVE), comme `lodash@4.17.15`.
+- **Snyk Code** (`snyk code test`) fait de l'analyse statique directement sur notre propre code source (`src/`) pour trouver des failles comme le XSS ou l'injection avec `eval`.
+
+### 4. Pourquoi lancer ces analyses sur `pull_request` plutôt qu'après la fusion dans `main` ?
+Lancer les analyses sur `pull_request` permet de bloquer le code défectueux ou vulnérable **avant** qu'il n'entre dans `main` (grâce à la protection de branche). Ainsi, `main` reste toujours propre, testée et sécurisée, et une image vulnérable ne risque pas d'être déployée en production.
