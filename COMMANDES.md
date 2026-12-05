@@ -45,3 +45,8 @@
 - `git commit -m "ci: add tests and docker workflow"` : Enregistrer le nouveau workflow CI/CD.
 - `docker pull fadi365/nodejs:latest` : Télécharger l'image publiée depuis Docker Hub.
 - `git commit -m "test: break greet"` : Provoquer volontairement l'échec d'un test unitaire.
+- `git checkout -b feature/hello-message` : Créer et basculer sur une nouvelle branche.
+- `git commit -m "feat: new hello message"` : Enregistrer la modification du message d'accueil.
+- `git push -u origin feature/hello-message` : Envoyer la branche vers GitHub pour ouvrir une Pull Request.
+- `git checkout main` : Revenir sur la branche principale.
+- `git pull origin main` : Récupérer les changements fusionnés depuis GitHub.
