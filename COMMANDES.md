@@ -25,3 +25,11 @@
 - `git commit -m "ci: add job-2, job-3 and job-4"` : Configurer le pipeline multi-jobs avec dépendances.
 - `git commit -m "test: break job-3"` : Simuler une erreur dans le job 3 (commande invalide lss).
 - `git commit -m "fix"` : Corriger la commande dans job-3 pour rétablir le pipeline.
+- `docker --version` : Vérifier la version de Docker installée.
+- `docker info` : Vérifier que le daemon Docker répond.
+- `npm install --save-dev jest supertest` : Installer Jest et Supertest en dépendances de développement.
+- `mkdir -p src tests/unit tests/integration` : Créer les dossiers pour le code source et les tests.
+- `npm run test:unit` : Lancer uniquement les tests unitaires.
+- `npm run test:integration` : Lancer uniquement les tests d'intégration.
+- `npm test` : Lancer tous les tests (unitaires et d'intégration).
+- `git commit -m "test: add unit and integration tests"` : Enregistrer les tests unitaires et d'intégration.
