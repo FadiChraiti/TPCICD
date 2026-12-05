@@ -53,3 +53,6 @@
 - `curl -fsS -X POST "https://api.render.com/deploy/srv-xxx?key=***"` : Déclencher le redéploiement sur Render via le Deploy Hook (clé masquée).
 - `curl -fsS "https://nodejs-latest-3p5t.onrender.com/health"` : Vérifier par smoke test que l'application déployée répond bien en HTTP 200.
 - `git commit -m "ci: add deploy job"` : Ajouter le job de déploiement continu dans le workflow.
+- `git checkout -b feature/hello-render` : Créer la branche pour le test Pull Request de déploiement.
+- `git commit -m "feat: hello render"` : Enregistrer le nouveau message "Hello Render!".
+- `git push -u origin feature/hello-render` : Pousser la branche sur GitHub pour ouvrir la Pull Request.
