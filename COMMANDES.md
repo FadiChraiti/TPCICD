@@ -50,3 +50,6 @@
 - `git push -u origin feature/hello-message` : Envoyer la branche vers GitHub pour ouvrir une Pull Request.
 - `git checkout main` : Revenir sur la branche principale.
 - `git pull origin main` : Récupérer les changements fusionnés depuis GitHub.
+- `curl -fsS -X POST "https://api.render.com/deploy/srv-xxx?key=***"` : Déclencher le redéploiement sur Render via le Deploy Hook (clé masquée).
+- `curl -fsS "https://nodejs-latest-3p5t.onrender.com/health"` : Vérifier par smoke test que l'application déployée répond bien en HTTP 200.
+- `git commit -m "ci: add deploy job"` : Ajouter le job de déploiement continu dans le workflow.
