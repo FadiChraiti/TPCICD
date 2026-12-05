@@ -56,3 +56,8 @@
 - `git checkout -b feature/hello-render` : Créer la branche pour le test Pull Request de déploiement.
 - `git commit -m "feat: hello render"` : Enregistrer le nouveau message "Hello Render!".
 - `git push -u origin feature/hello-render` : Pousser la branche sur GitHub pour ouvrir la Pull Request.
+- `git checkout -b feature/quality` : Créer et basculer sur la branche `feature/quality`.
+- `npx jest --coverage` : Exécuter les tests et générer le rapport de couverture dans `coverage/lcov.info`.
+- `git add .github/workflows/quality.yml sonar-project.properties .gitignore COMMANDES.md` : Préparer les fichiers de qualité et sécurité.
+- `git commit -m "ci: add quality and security workflow"` : Enregistrer le workflow SonarCloud et Snyk.
+- `git push -u origin feature/quality` : Pousser la branche `feature/quality` sur GitHub.
