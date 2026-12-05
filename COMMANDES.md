@@ -43,3 +43,5 @@
 - `git commit -m "docker: add Dockerfile"` : Enregistrer le `Dockerfile` et le `.dockerignore`.
 - `git add .github/workflows/docker.yml` : Ajouter le workflow Tests & Docker.
 - `git commit -m "ci: add tests and docker workflow"` : Enregistrer le nouveau workflow CI/CD.
+- `docker pull fadi365/nodejs:latest` : Télécharger l'image publiée depuis Docker Hub.
+- `git commit -m "test: break greet"` : Provoquer volontairement l'échec d'un test unitaire.
