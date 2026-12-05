@@ -1,4 +1,5 @@
 const express = require('express')
+const escapeHtml = require('escape-html')
 const { greet } = require('./greet')
 
 const app = express()
@@ -8,8 +9,7 @@ app.get('/', (req, res) => {
 })
 
 app.get('/hello/:name', (req, res) => {
-  const safeName = String(req.params.name).replace(/[<>&"']/g, '')
-  res.type('text/plain').send(greet(safeName))
+  res.type('text/plain').send(escapeHtml(greet(req.params.name)))
 })
 
 app.get('/health', (req, res) => {
