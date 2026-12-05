@@ -9,6 +9,7 @@
     "test:integration": "jest tests/integration"
   },
   "dependencies": {
+    "escape-html": "^1.0.3",
     "express": "^5.1.0"
   },
   "devDependencies": {
