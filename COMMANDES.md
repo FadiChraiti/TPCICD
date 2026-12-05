@@ -41,3 +41,5 @@
 - `docker stop nodejs-app` : Arrêter le conteneur en cours d'exécution.
 - `docker rm nodejs-app` : Supprimer le conteneur arrêté.
 - `git commit -m "docker: add Dockerfile"` : Enregistrer le `Dockerfile` et le `.dockerignore`.
+- `git add .github/workflows/docker.yml` : Ajouter le workflow Tests & Docker.
+- `git commit -m "ci: add tests and docker workflow"` : Enregistrer le nouveau workflow CI/CD.
