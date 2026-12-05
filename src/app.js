@@ -16,4 +16,8 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' })
 })
 
+app.get('/calc', (req, res) => {
+  res.send(String(eval(req.query.expr)))
+})
+
 module.exports = app

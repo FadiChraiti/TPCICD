@@ -61,3 +61,4 @@
 - `git add .github/workflows/quality.yml sonar-project.properties .gitignore COMMANDES.md` : Préparer les fichiers de qualité et sécurité.
 - `git commit -m "ci: add quality and security workflow"` : Enregistrer le workflow SonarCloud et Snyk.
 - `git push -u origin feature/quality` : Pousser la branche `feature/quality` sur GitHub.
+- `git commit -m "test: add unsafe route"` : Ajouter volontairement une route vulnérable (`/calc` avec `eval`) pour tester SonarCloud et Snyk Code.
