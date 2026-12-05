@@ -2,10 +2,10 @@ const request = require('supertest')
 const app = require('../../src/app')
 
 describe('API Express - tests d\'intégration', () => {
-  test('GET / renvoie 200 et "Hello GitHub Actions!"', async () => {
+  test('GET / renvoie 200 et "Hello Render!"', async () => {
     const res = await request(app).get('/')
     expect(res.statusCode).toBe(200)
-    expect(res.text).toBe('Hello GitHub Actions!')
+    expect(res.text).toBe('Hello Render!')
   })
 
   test('GET /hello/:name salue la personne', async () => {

@@ -35,3 +35,21 @@ Grâce à `needs: [unit-tests, integration-tests]`, on s'assure que l'image Dock
 
 ### 4. Pourquoi tagger l'image avec le SHA du commit en plus de `latest` ?
 Le tag `latest` est écrasé à chaque nouveau build. Ajouter le SHA du commit permet de garder l'historique des images et de savoir exactement quelle version du code correspond à quelle image, ce qui facilite un retour en arrière (rollback) si besoin.
+
+## TP 3 - Déploiement continu (Render)
+
+### 1. Différence entre livraison continue et déploiement continu
+- **Livraison continue** : Le pipeline teste et prépare la nouvelle version automatiquement (ex : image Docker prête), mais la mise en ligne en production demande une validation manuelle (comme activer *Required reviewers* sur GitHub).
+- **Déploiement continu** : Tout est automatique jusqu'à la production : dès que les tests et le build passent sur `main`, l'application est déployée sans intervention humaine.
+
+### 2. À quoi sert le smoke test ? Que se passe-t-il s'il échoue ?
+Le smoke test attend que Render termine le redémarrage puis appelle `/health` pour vérifier que le service répond bien en HTTP 200. S'il échoue au bout des tentatives, le job `deploy` passe en échec dans GitHub Actions, ce qui permet de détecter tout de suite que la mise en ligne a eu un problème.
+
+### 3. Pourquoi `deploy` dépend de `build-and-push` et ignore les Pull Requests ?
+- `deploy` dépend de `build-and-push` (`needs: [build-and-push]`) parce que Render déploie l'image depuis Docker Hub : il faut donc attendre que la nouvelle image soit poussée avant de déclencher le déploiement.
+- Il ignore les Pull Requests (`if: github.event_name == 'push' && github.ref == 'refs/heads/main'`) pour éviter de déployer du code qui n'est pas encore validé et fusionné sur `main`.
+
+### 4. Fonctionnement avec Render
+- **Récupération de la nouvelle version** : Lorsque le job `deploy` appelle l'URL du Deploy Hook, Render tire la dernière image `docker.io/fadi365/nodejs:latest` depuis Docker Hub et redémarre le service.
+- **Authentification de GitHub Actions** : GitHub Actions utilise l'URL du Deploy Hook stockée dans le secret `RENDER_DEPLOY_HOOK_URL` (l'URL contient une clé secrète générée par Render).
+- **Limite de l'offre gratuite** : En offre Free, Render met le service en veille après 15 minutes sans trafic, ce qui entraîne un léger délai (cold start) à la requête suivante.
